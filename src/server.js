@@ -1,6 +1,8 @@
 const app = require('./app');
+const {expiredBooking} = require('./services/booking.service')
 const config = require('./config');
 const { checkConnection } = require('./database/pool');
+const cron = require('node-cron')
 
 const start = async () => {
   try {
@@ -14,6 +16,13 @@ const start = async () => {
   app.listen(config.port, () => {
     console.log(`Server running on http://localhost:${config.port}`);
   });
+
+  cron.schedule('*/3 * * * * *', async()=>{
+    await expiredBooking();
+    
+  })
+
+
 };
 
 start();

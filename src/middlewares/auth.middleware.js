@@ -15,7 +15,7 @@ const authenticate = (req, res, next) => {
         const decode = verifyAccessToken(token);
 
         req.user = {
-            id:decode.user_id
+            id:decode.sub
         }
 
          next();
